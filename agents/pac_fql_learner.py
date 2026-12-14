@@ -376,7 +376,7 @@ class PACFQLActorAgent(flax.struct.PyTreeNode):
         )  # (B,N)
 
         next_probs = jax.nn.softmax(next_q_logits, axis=-1)  # (B,N)
-        disc = jnp.asarray(self.config["discount"], jnp.float32) * batch["masks"]  # (B,)
+        disc = jnp.asarray(batch.get("td_discount", self.config["discount"]), jnp.float32) * batch["masks"]  # (B,)
 
         target_probs = self.project_categorical(
             next_probs=next_probs,

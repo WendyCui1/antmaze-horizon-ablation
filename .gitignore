@@ -3,3 +3,8 @@ runs/
 exp/
 eval/
 .venv/
+
+*.npz
+*.msgpack
+*.pkl
+.DS_Store

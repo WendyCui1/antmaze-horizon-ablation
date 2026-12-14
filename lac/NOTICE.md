@@ -1,0 +1,4 @@
+# Sources
+
+- The learner and helpers are adapted from [LAC a2c9039](https://github.com/9hyeon1225/LAC/tree/a2c9039d4f925963fab987b0602222709a6a6462) under the [MIT license](LICENSE). Changes include package imports, the earlier network factory and scan compatibility patches, and the single-discount categorical target in agent.py.
+- The residual blocks, actor and two critic encoders, task conditioning and data sharding come from [the 46a92e7 experiment](https://github.com/WendyCui1/crl-offline-depth-ood/tree/46a92e7). The relevant MLP code is included locally in residual.py. It derives from [OGBench](https://github.com/seohongpark/ogbench/tree/6eda27402c69681cfe584cc9f3a3fe2a24ec9163) under the [OGBench MIT license](OGBENCH-LICENSE). Residual design follows [Scaling CRL](https://github.com/wang-kevin3290/scaling-crl) under [Apache 2.0](scaling-crl-Apache-2.0.txt).

@@ -146,7 +146,7 @@ class GCDataset:
             cur_idx = terminal_idx + 1
         self.dataset.valid_idxs = np.concatenate(valid_idxs)
 
-    def sample(self, batch_size, idxs=None, evaluation=False):
+    def sample(self, batch_size, idxs=None, evaluation=False, *, return_goal_indices=False):
         """
         Sample a batch of transitions with goals.
 
@@ -217,7 +217,7 @@ class GCDataset:
                 batch["value_cur_goals"] = self.get_observations(idxs)
                 batch["value_next_goals"] = self.get_observations(idxs + 1)
 
-        return batch
+        return (batch, value_goal_idxs) if return_goal_indices else batch
 
     def sample_goals(
         self, idxs, p_curgoal, p_trajgoal, p_randomgoal, geom_sample, discount=None
