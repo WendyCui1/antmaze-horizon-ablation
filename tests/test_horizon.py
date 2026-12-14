@@ -1,9 +1,20 @@
 import unittest
 import numpy as np
-from horizon import GAMMA, pac_target, block_target, jobs
+from horizon import GAMMA, TRAIN_STEPS, pac_target, block_target, jobs
 
 
 class HorizonTest(unittest.TestCase):
+    def test_million_update_schedule(self):
+        from run import checkpoints
+
+        for name in jobs('all'):
+            with self.subTest(name=name):
+                expected = list(range(100_000, 1_000_001, 100_000))
+                if name.startswith('lac'):
+                    expected = sorted(expected + [250_000, 350_000])
+                self.assertEqual(checkpoints(name, False), expected)
+                self.assertEqual(checkpoints(name, True), [1, 2])
+
     def test_locked_variants(self):
         self.assertEqual(jobs('all'), ['pac201', 'pac51', 'lac4', 'lac64'])
         self.assertEqual(jobs('3'), ['lac4', 'lac64'])
@@ -35,7 +46,8 @@ class HorizonTest(unittest.TestCase):
         from third_party.trl.utils.datasets import Dataset, GCDataset
         from horizon import PacSampler
 
-        _, cfg = make_config('pac', 400000, None, False)
+        _, cfg = make_config('pac', TRAIN_STEPS, None, False)
+        self.assertEqual(cfg.train_steps, 1_000_000)
         x = np.arange(14, dtype=np.float32)[:, None]
         data = Dataset.create(observations=x, actions=x/20,
                               valids=np.tile([1]*6+[0],2),

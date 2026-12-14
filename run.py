@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from horizon import TASK, jobs
+from horizon import TASK, TRAIN_STEPS, jobs
 
 ALL = jobs('all')
 
@@ -15,7 +15,10 @@ ALL = jobs('all')
 def checkpoints(name, smoke):
     if smoke:
         return [1, 2]
-    return [100000, 200000, 400000] if name.startswith('pac') else [100000, 200000, 250000, 300000, 350000, 400000]
+    steps = list(range(100_000, TRAIN_STEPS, 100_000)) + [TRAIN_STEPS]
+    if name.startswith('lac'):
+        steps.extend([250_000, 350_000])
+    return sorted(steps)
 
 
 def summarize(root, names, smoke):
@@ -67,7 +70,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--experiment', choices=['all','1','2','3',*ALL], default='all')
     p.add_argument('--dataset-dir', type=Path, default=Path('~/.ogbench/data'))
-    p.add_argument('--output', type=Path, default=Path('runs/horizon'))
+    p.add_argument('--output', type=Path, default=Path('runs/horizon-1m'))
     p.add_argument('--devices', type=int, default=1)
     p.add_argument('--episodes', type=int, default=15, help='Standard evaluation episodes per goal')
     p.add_argument('--smoke', action='store_true')

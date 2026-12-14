@@ -3,6 +3,7 @@ import numpy as np
 
 GAMMA = 0.995
 SEED = 0
+TRAIN_STEPS = 1_000_000
 TASK = 'antmaze-giant-navigate-v0'
 GROUPS = {'1': ['pac201'], '2': ['pac51'], '3': ['lac4', 'lac64']}
 

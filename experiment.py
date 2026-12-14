@@ -13,14 +13,14 @@ import gymnasium as gym
 from flax import serialization
 from tqdm import trange
 
-from horizon import GAMMA, SEED, TASK, PacSampler
+from horizon import GAMMA, SEED, TASK, TRAIN_STEPS, PacSampler
 from train_antmaze import make_config, reset_goal_episode
 
 
 def build_pac(path, variant, smoke):
     from third_party.trl.utils.datasets import Dataset, GCDataset
 
-    cls, cfg = make_config('pac', 400_000, None, smoke)
+    cls, cfg = make_config('pac', TRAIN_STEPS, None, smoke)
     assert cfg.discount == GAMMA
     cfg.num_atoms = int(variant[3:])
     data = ogbench.load_dataset(path, compact_dataset=True)
